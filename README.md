@@ -2,7 +2,7 @@
 
 <!-- I will use the GitHub Pages to write what am I generally experiencing as **Machine Learning Analyst** and **Prediction Engineer**. -->
 
-I will use this GitHub Pages to write about my journey so far as a **Data Scientist**. In my initial version of this website (spring 2019) I was avoiding this term as it was *a "unicorn" position and the buzz-word*, but now I am more comfortable with it :)
+I will use this GitHub Pages to write about my 7-year journey so far as a **Data Scientist**. In my initial version of this website (spring 2019) I was avoiding this term as it was *a "unicorn" position and the buzz-word*, but now I am more comfortable with it :)
 
 A Data Scientist should have knowledge of the following things:
 - good understanding of math and statistics
@@ -20,11 +20,27 @@ Besides that, sports and physics are domains I have always been interested in.
 
 ## Work experience
 
+Currently I am working as Business Analyst at *Intens*, where I am a data-driven bridge between business needs and development team.
+
+### Volur (2021-2025)
+
+As Senior Data Scientist / AI Researcher I spent four years helping meat plants decide how to cut, sort, and schedule animals so they make more money and still fill orders. I started with reinforcement learning and ended up mostly shipping MIP, constraint programming, and network flow models, plus the yield statistics they need. [Click here](/work-exp/volur.html) for more details.
+
+### WIN.gg (2019-2022)
+
+TBD
+
+### Hyperplane (2020-2022)
+
+TBD
+
+### Freelance gigs (2019-Now)
+
 TBD
 
 ## My projects
 
-TBD
+TBD :)
 
 ## Old blogs
 
