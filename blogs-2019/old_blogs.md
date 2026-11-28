@@ -6,16 +6,16 @@
 
 A0 poster-like summary of Andriy Burkov's book [*The Hundred-Page Machine Learning Book*](http://themlbook.com/). There is high-resolution .pdf, .png and .jpg file as the source file itself.
 
-**[>> >>Click here<< <<](/blogs-2019/e3_burkov_100ml.html) for more details.**
+[Click here](/blogs-2019/e3_burkov_100ml.html) for more details.
 
 ## [E.2] AML - Natural Language Processing: Telegram Chat-bot
 
 Helpful AWS+Docker trick/tips for [Natural Language Processing](https://www.coursera.org/learn/language-processing) course, that is part of the Coursera's [Advanced Machine Learning](https://www.coursera.org/specializations/aml) specialization.
 
-**[>> >>Click here<< <<](/blogs-2019/aml_nlp.html) for more details.**
+[Click here](/blogs-2019/aml_nlp.html) for more details.
 
 ## [E.1] AML - Reinforcement Learning assignment typos
 
 Helpful coding insights for [Reinforcement Learning](https://www.coursera.org/learn/practical-rl/home/welcome) course, that is part of the Coursera's [Advanced Machine Learning](https://www.coursera.org/specializations/aml) specialization.
 
-**[>> >>Click here<< <<](/blogs-2019/aml_rl.html) for more details.**
+[Click here](/blogs-2019/aml_rl.html) for more details.

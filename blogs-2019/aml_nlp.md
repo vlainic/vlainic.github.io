@@ -1,4 +1,4 @@
-## [E.2] AML - Natural Language Processing: Telegram Chat-bot
+# [E.2] AML - Natural Language Processing: Telegram Chat-bot
 
 *Here, I am continuing my blog on Education with one more additional set of advice.*
 
@@ -12,11 +12,15 @@ Note that most of the things I have written here can be found in the course foru
 
 Instead of classical *sudo-follow-up* command for installation from terminal
 
-    apt-get
+```
+apt-get
+```
 
 you need to use :
 
-    yum
+```
+yum
+```
 
 and this you can find on [AWS guide for Docker installation](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html).
 
@@ -30,10 +34,12 @@ The solution I found that works for me is **swapping**. Most of the practical co
 
 Essentially all you need to run is:
 
-    sudo dd if=/dev/zero of=/swapfile count=4096 bs=1MiB
-    sudo chmod 600 /swapfile
-    sudo mkswap /swapfile
-    sudo swapon /swapfile
+```
+sudo dd if=/dev/zero of=/swapfile count=4096 bs=1MiB
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
 
 You can also make swap permanent and tweak its parameters as it is explained in [the main swap link](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04).
 
@@ -49,15 +55,19 @@ So I had to increase AWS storage. This was done while making Instance as followe
 
 When running, there was an error (do not mind the numbers):
 
-    UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 215
+```
+UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 215
+```
 
 The solution can be found in [the course forum](https://www.coursera.org/learn/language-processing/discussions/weeks/5/threads/M3o3rEl8Eei3QRJgAj5qBg), and you just need to run following line
 
-    export PYTHONIOENCODING=UTF-8
+```
+export PYTHONIOENCODING=UTF-8
+```
 
 before running main_bot.py.
 
-___
+---
 
 **I hope somebody will find this helpful and please let me know if you think that something else should be here.**
 

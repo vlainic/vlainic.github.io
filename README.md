@@ -1,4 +1,4 @@
-## Welcome *ablog*
+# Welcome *ablog*
 
 I will use the GitHub Pages to write what am I generally experiencing as **Machine Learning Analyst** and **Prediction Engineer**.
 
@@ -14,7 +14,7 @@ I could say that I cover the first three with more-or-less some experience (SQL 
 
 ## Old blogs
 
-Those are from 2019 - from the time before I was a Data Scientist (before my first full-time data job). If you are interested, see all three of them **[>> >>here<< <<](/blogs-2019/old_blogs.html)**.
+Those are from 2019 - from before I was a Data Scientist, i.e. before my first full-time data job. If you are interested, see all three of them [here](/blogs-2019/old_blogs.html).
 
 <!--
 ## Welcome to GitHub Pages
