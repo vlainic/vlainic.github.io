@@ -28,7 +28,7 @@ As Senior Data Scientist / AI Researcher I spent four years helping meat plants 
 
 ### WIN.gg (2019-2022)
 
-TBD
+My first real data job, as a Machine Learning consultant for an esports media and betting company. I built win-probability models for Dota 2, CS:GO and LoL, ran TrueSkill-style player ratings, researched news recommendation, and helped turn the useful parts into a prediction service judged by yield, not AUC. [Click here](/work-exp/wingg.html) for more details.
 
 ### Hyperplane (2020-2022)
 
