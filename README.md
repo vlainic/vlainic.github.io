@@ -32,7 +32,7 @@ My first real data job, as a Machine Learning consultant for an esports media an
 
 ### Hyperplane (2020-2022)
 
-TBD
+Mostly recommender systems, for a bookstore chain and a magazine distributor. I built hybrid recommenders (collaborative plus text and product features), handled cold start for new customers, books and shops, and shipped all three query types: what to show a user, who to email about a book, and "because you liked this". [Click here](/work-exp/hyperplane.html) for more details.
 
 ### Freelance gigs (2019-Now)
 
