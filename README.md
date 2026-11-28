@@ -1,16 +1,30 @@
 # Welcome *ablog*
 
-I will use the GitHub Pages to write what am I generally experiencing as **Machine Learning Analyst** and **Prediction Engineer**.
+<!-- I will use the GitHub Pages to write what am I generally experiencing as **Machine Learning Analyst** and **Prediction Engineer**. -->
 
-Note that I am avoding to use word **Data Scientist**. The reason is twofold:
-- the term became an "unicorn" position and the buzz-word
-- real Data Scientist should have knowledge of the following things:
-  - good understanding of math and statistics
-  - programming languages: Python/R, SQL, etc.
-  - knowledge of machine learning models
-  - business/industry-relevant domain knowledge
+I will use this GitHub Pages to write about my journey so far as a **Data Scientist**. In my initial version of this website (spring 2019) I was avoiding this term as it was *a "unicorn" position and the buzz-word*, but now I am more comfortable with it :)
 
-I could say that I cover the first three with more-or-less some experience (SQL being the most vague one). However, as applied physicsist I do not have real money-making domain. Hence I do not see myself as Data Scientist (yet!).
+A Data Scientist should have knowledge of the following things:
+- good understanding of math and statistics
+- programming languages: Python/R, SQL, etc.
+- knowledge of machine learning models
+- business/industry-relevant domain knowledge
+
+I could say that I was covering the first three with decent experience before even starting my Data Science endeavour. SQL was the weakest of them all. Since then I acquired domain knowledge in several fields:
+- betting and esports industry
+- bookstore retail
+- meat industry
+Besides that, sports and physics are domains I have always been interested in.
+
+**One thing I'm not: an AI Engineer**. I think a big part of the AI Enginner role boom is FOMO, and the role itself is not for me. I tried it and didn't like it. I'm happy to set up Cursor (or any other agentic tool) harnesses for my projects and build RAGs, but fine-tuning LLMs and validating them after deployment? Hard pass. If you need an AI Engineer rather than a Data Scientist, let's spare each other the time.
+
+## Work experience
+
+TBD
+
+## My projects
+
+TBD
 
 ## Old blogs
 
