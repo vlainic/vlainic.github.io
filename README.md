@@ -55,7 +55,9 @@ Before data science I was an experimental plasma physicist. My PhD (2013-2017) w
 
 Since late 2024 I have been making games, and in 2025 I founded **Fusion 29**, a small indie studio in Novi Sad. It is also where I finally got production experience on my own terms: CI/CD to itch.io and Steam, Steamworks releases, and a properly structured agentic-coding setup (Cursor subagents, rules, memory banks, MCP). [Click here](/my-projects/gamedev.html) for more details.
 
-### Sport Managment App?!
+### LZR league scheduler (2023-2025)
+
+A side project for a friend's weekend sports league: each round used to be built by hand in Excel. I turned it into an OR-Tools mixed-integer program that reads the workbook, respects leagues, courts, time wishes and fairness, and writes the next round. It ran a live season week by week and ships as a Windows exe for a non-programmer. [Click here](/my-projects/lzr-scheduler.html) for more details.
 
 ### RapidTipster
 
