@@ -21,6 +21,7 @@ TBD:
 - why I see AIEng as FOMO... podcasts!
 - what I like: OR, R&D from scratch, understanding existing business
 - no real production exp, by wish and design xD -> gamedev
+- why not using this 1 year for my own thing? time with kids + its easier said then done (lowkey life)... gamedev is way more fun, then making some dashboard/app just to make it... and if I would have something successful I would not update this portfolio & look for job :)
 
 **One thing I'm not: an AI Engineer**. I think a big part of the AI Enginner role boom is FOMO, and the role itself is not for me. I tried it and didn't like it. I'm happy to set up Cursor (or any other agentic tool) harnesses for my projects and build RAGs, but fine-tuning LLMs and validating them after deployment? Hard pass. If you need an AI Engineer rather than a Data Scientist, let's spare each other the time.
 
@@ -44,14 +45,19 @@ Mostly recommender systems, for a bookstore chain and a magazine distributor. I 
 
 Side jobs and consulting next to my full-time roles. The largest was half a year of power-market analysis for a Balkan energy trader in 2018. Then came shorter gigs: trading-pattern recognition, mass-spectrometry data for a pharma company, and live CS:GO betting odds. [Click here](/work-exp/freelance.html) for more details.
 
-### Acedemic relevant experience (2013-2020)
+### Academic experience (2013-2020)
 
-- Wordpress for IPB, Bilji ono nesto za interpolaciju...
-- PhD
+Before data science I was an experimental plasma physicist. My PhD (2013-2017) was on a tokamak in Prague: I led the experimental campaigns, wrote the Python and MATLAB that turned a live shot database into figures, and wrote the reports and papers. Then I spent two years at the Institute of Physics Belgrade, where I built the lab website in WordPress and my first ML tool, a Gaussian-process interpolator for spectral line shapes. [Click here](/work-exp/academia.html) for more details.
 
 ## My projects
 
-TBD :)
+### GameDev & Fusion 29
+
+### Sport Managment App?!
+
+### RapidTipster
+
+### FOM-FEN
 
 ## Old blogs
 
