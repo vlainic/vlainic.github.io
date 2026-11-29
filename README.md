@@ -61,6 +61,8 @@ A side project for a friend's weekend sports league: each round used to be built
 
 ### RapidTipster
 
+A small sports-tips product I ran with a partner. It watched a tipster Telegram channel, scraped current bookmaker odds from OddsPortal, and posted a tip only when the dropped price was still good value. Around it: a subscription bot, a midnight "kicker", a Blazor admin site, and Docker + Traefik on a small server. It ran live with paying subscribers for a while. [Click here](/my-projects/rapidtipster.html) for more details.
+
 ### FOM-FEN
 
 ### Podcasts
