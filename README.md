@@ -16,6 +16,11 @@ I could say that I was covering the first three with decent experience before ev
 - meat industry
 Besides that, sports and physics are domains I have always been interested in.
 
+TBD:
+- jack or many trades, master of few
+- why I see AIEng as FOMO...
+- what I like: OR, R&D from scratch, understanding existing business
+
 **One thing I'm not: an AI Engineer**. I think a big part of the AI Enginner role boom is FOMO, and the role itself is not for me. I tried it and didn't like it. I'm happy to set up Cursor (or any other agentic tool) harnesses for my projects and build RAGs, but fine-tuning LLMs and validating them after deployment? Hard pass. If you need an AI Engineer rather than a Data Scientist, let's spare each other the time.
 
 ## Work experience
@@ -34,7 +39,17 @@ My first real data job, as a Machine Learning consultant for an esports media an
 
 Mostly recommender systems, for a bookstore chain and a magazine distributor. I built hybrid recommenders (collaborative plus text and product features), handled cold start for new customers, books and shops, and shipped all three query types: what to show a user, who to email about a book, and "because you liked this". [Click here](/work-exp/hyperplane.html) for more details.
 
-### Freelance gigs (2019-Now)
+### Freelance gigs (2018-Now)
+
+Side jobs and consulting next to my full-time roles. The first and largest was half a year of power-market analysis for a Balkan energy trader in 2018: load vs temperature curves for 11 markets, power-plant regimes, and cross-border flows, all in MATLAB. [Click here](/work-exp/freelance.html) for more details.
+
+<!-- TODO gigs: Trade Butler Bot, Moleac, eBlitz.gg -->
+
+### Institute of Physics Belgrade (2017-2019)
+
+- Wordpress for IPB, Bilji ono nesto za interpolaciju...
+
+### Institute of Plasma Physisc Prague
 
 TBD
 
