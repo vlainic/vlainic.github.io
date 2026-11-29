@@ -69,6 +69,8 @@ My three-year passion project next to the PhD: with a handful of fellow fusion P
 
 ### Podcasts
 
+Most of my "keeping up" happens with headphones on, while biking or doing dishes. For AI/ML I follow the long-form research talks (**Dwarkesh Podcast**, **Lex Fridman Podcast**, **Interconnects** by Nathan Lambert, **Building 32** from MIT CSAIL), the history behind it all (**Machine Learning: How Did We Get Here?** and **How We Got Here with NLW**), and the news/industry side (**The AI Daily Brief**, **Latent Space: The AI Engineer Podcast**, **Hard Fork**). Yes, I listen to the AI Engineer podcast too - it is a big part of why I think a lot of that role boom is FOMO :) For a wider science angle there is **Sean Carroll's Mindscape**, and for how I work, **Cortex**. The game dev ones (Jonas Tyroller, Thomas Brush, Scope Creepers) are a story for the [GameDev page](/my-projects/gamedev.html).
+
 ## Old blogs
 
 Those are from 2019 - from before I was a Data Scientist, i.e. before my first full-time data job. If you are interested, see all three of them [here](/blogs-2019/old_blogs.html).
