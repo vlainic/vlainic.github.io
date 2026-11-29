@@ -65,6 +65,8 @@ A small sports-tips product I ran with a partner. It watched a tipster Telegram 
 
 ### FOM-FEN
 
+My three-year passion project next to the PhD: with a handful of fellow fusion PhD students abroad, I co-founded a student-led Fusion Education Network in Serbia. We ran three fusion schools (2015-2017) with European lecturers and a remotely operated tokamak experiment, sent the best students to a summer practical in Prague, and wrote for EUROfusion. I handled the experiment, the money, the juniors and the paperwork, and later became the association's legal representative. [Click here](/my-projects/fom-fen.html) for more details.
+
 ### Podcasts
 
 ## Old blogs
