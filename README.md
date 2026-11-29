@@ -42,9 +42,7 @@ Mostly recommender systems, for a bookstore chain and a magazine distributor. I 
 
 ### Freelance gigs (2018-Now)
 
-Side jobs and consulting next to my full-time roles. The first and largest was half a year of power-market analysis for a Balkan energy trader in 2018: load vs temperature curves for 11 markets, power-plant regimes, and cross-border flows, all in MATLAB. [Click here](/work-exp/freelance.html) for more details.
-
-<!-- TODO gigs: Trade Butler Bot, Moleac, eBlitz.gg -->
+Side jobs and consulting next to my full-time roles. The largest was half a year of power-market analysis for a Balkan energy trader in 2018. Then came shorter gigs: trading-pattern recognition, mass-spectrometry data for a pharma company, and live CS:GO betting odds. [Click here](/work-exp/freelance.html) for more details.
 
 ### Acedemic relevant experience (2013-2020)
 

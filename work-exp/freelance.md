@@ -1,6 +1,6 @@
 # Freelance gigs (2018-now)
 
-Side jobs and consulting that ran next to - and sometimes before - my full-time data roles. This page collects them; when another gig gets a proper write-up, it will land here as another section.
+Side jobs and consulting that ran next to - and sometimes before - my full-time data roles. Below are gigs from **2018 through 2020**: the largest power-market archive first, then three shorter ML contracts in trading patterns, mass spectrometry, and esports betting.
 
 ---
 
@@ -130,4 +130,104 @@ Honest outcome: **did not beat the hand-fitted CT curves**, and the efficient-ma
 
 ---
 
-**More gigs may appear here later. If something is wrong in the SEEEA summary or you want a section added, please let me know.**
+## TradeButler (spring 2019)
+
+*Machine Learning consultant (Keras / TensorFlow, ~4 weeks)*
+
+**TradeButler** wanted a module for a live trading assistant: **pattern recognition**, not price forecasting. Each sample was a short multivariate window (on the order of **18 ticks**) of simple moving-average curves. The label was Buy, Sell, or HOLD. The client aimed for very high recall on plotted patterns with few outright mistakes and fast inference - while positives were only on the order of **0.09-0.16%** of all sliding windows on real backtest charts.
+
+I logged about **105 hours** over four weeks, mostly on **Kaggle GPUs**, in parallel with the Coursera AML track and Burkov's book that became my [2019 education blogs](/blogs-2019/old_blogs.html).
+
+### What I tried
+
+LightGBM, MLP, vanilla 1D/2D CNNs, **FilterNet-style** multi-scale Conv1D plus a dense branch, **Ladder networks** (reproduced MNIST with only 100 labels at ~98.7% locally, but poor on market data), and LSTMs. Standard pooling on such short windows tended to wash out the exact endpoint geometry that defines whether a rebound or drop "just happened."
+
+I implemented a **multi-class Matthews correlation loss** from Gorodkin (2004), validated in NumPy, ported to TensorFlow, and added asymmetric penalties for false positives - because a trading bot that fires thousands of false alarms is unusable even at high recall.
+
+### The lesson that actually mattered: data, not model size
+
+When I carved a **mock test** from the augmented training distribution (roughly 10,000 negatives and 30 positives), simple MLP and LightGBM hit **100%** on both classes. On the **real** test set the same pipeline caught **1 out of 23** true patterns at first.
+
+That contrast meant the failure was not "we need a bigger net." It was **train/test misalignment**:
+
+- The 18th tick was often zero-padding; we sliced to 17 and **normalized the whole window jointly** so SMA crossovers stayed intact.
+- Test positives sometimes sat at the wrong end of the window (the bounce happened after the cut).
+- The client had labeled **six consecutive sliding windows** per event; only every sixth frame was the one the labeler meant.
+- Once alignment was fixed, an MLP reached on the order of **20-22 of 23** true positives, with false positives still the hard part.
+
+### EDA that changed the spec
+
+Plotting tens of thousands of windows showed the human labeler was effectively looking at **the fifth moving average**, while earlier datasets fed the model other SMA channels. I flagged ~**18** labels where the pattern geometry contradicted the tag, and raised whether Weak/Average/Strong/Extreme tiers might use **lookahead** (knowledge of what happens after the window). A causal recognizer only seeing 18 ticks cannot cleanly separate those tiers if they were defined that way.
+
+On multi-class Peak Drop, FilterNet plus MCC loss pushed **HOLD specificity** from the low 70s toward **~89-93%** and **MCC** from a few percent toward **~7-8%** on that extreme imbalance - real movement, not victory.
+
+I later reused the FilterNet idea on **HUPX** price series from the SEEEA gig. Same mental model, different market.
+
+**Takeaway:** **Data and labels were the bottleneck, not model size.** Accuracy and even ROC-AUC lie when positives are one in a thousand.
+
+---
+
+## MOLEAC (summer-autumn 2019)
+
+*Data analysis consultant (Python, LC-MS)*
+
+**MOLEAC** is a Singapore biopharma team working on botanical post-stroke compounds. For regulatory advance they needed **proof of systemic absorption**: do parent compounds or metabolites show up in plasma after dosing?
+
+They sent untargeted **liquid chromatography - mass spectrometry** runs from **three animals** at three timepoints. There was no true pre-dose baseline; the "day after first dose, 24h" scan acted as a proxy control, while later draws were shortly after administration when signal should rise.
+
+### Toolchain before statistics
+
+I had never worked in analytical chemistry. The files were proprietary **Thermo scientific .RAW** archives - not camera RAW, which I embarrassingly tried first. **MZmine** plus vendor libraries converted runs to open **mzML**; then Python and Jupyter did the analysis. MS2 scans were dropped (irregular timing); MS1 positive and negative modes were kept separate.
+
+Scan counts did not match 1-to-1 across runs, so direct subtraction was impossible. My workaround: per **m/z** channel, integrate signal over retention time with a **cumulative sum**, then compare endpoints as a ratio between timepoints. Divergence showed up mainly in a mid-run window (on the order of **1400-1800 seconds** in the chromatogram).
+
+### Milestone and final report
+
+**Report 1** flagged candidate regions on the first animal. Cross-animal work moved to **2-sigma and 3-sigma** cuts on those ratios so thresholds were not hand-tuned per animal.
+
+**Signed final report (October 2019):**
+
+- **No positive-ion line** crossed the bar consistently on all three animals (not even in a high-intensity subset).
+- One promising region **flipped direction** in the middle animal vs the others.
+- Only one **negative-ion** band (~186 m/z) cleared 2-sigma on all three - weak but reproducible.
+- Peaks the client's scientists named as known powder vs plasma markers were **indistinguishable from noise** in these untargeted ion-trap runs.
+
+I wrote plainly: **absence of evidence is not evidence of non-absorption**. The protocol needed true predose controls, higher resolution, and a **targeted** quant workflow - not more thresholds on the same files. Their later in-house targeted LC-MS/MS study **did** find quantifiable absorption markers, which is exactly what I had argued the data could not establish from this design.
+
+**Takeaway:** Learn a new science fast, and deliver **"no" with evidence** instead of overfitting chromatographic noise to please a client.
+
+---
+
+## eBlitz.gg (2020)
+
+*Machine Learning consultant, live CS:GO betting (Python, LightGBM, TrueSkill)*
+
+**eBlitz** wanted **in-play** odds for professional **Counter-Strike: Global Offensive**: before each round, how likely is each team to win the round and the map, and how many kills might each player get? The MVP we scoped was **2-3 markets**, a focused player pool, and **calibrated probabilities** with volatility in mind - not raw accuracy alone.
+
+This sits next to my longer [WIN.gg](/work-exp/wingg.html) esports work; here the product was the client's own historic event API and betting use case.
+
+### Data engineering
+
+I reverse-engineered an undocumented JSON event stream, scraped on the order of **6,000+ series**, and parsed **9,815 maps** and **256,772 rounds**. Rosters had to be rebuilt from kills and bomb plants (no clean lineup object). **302 maps** dropped for impossible per-round stats (too many kills/deaths per player in one round, bad round indexing).
+
+I built **map-level TrueSkill** ratings again: pre-match map winner AUC around **0.66**, conservative exposure ladder that surfaced sensible tier-one names. **Round-level** TrueSkill updates looked barely above random (~0.54) and were set aside for production.
+
+Features used **strict causality**: shifted rolling windows (current map excluded), prior-only head-to-head, and a live pre-round state buffer. Train/validation/test splits held out **whole matches**, never random rounds.
+
+### Results (test set, honest)
+
+| Market | What we measured |
+| --- | --- |
+| **Map winner** | LightGBM test ROC-AUC **~0.71**, accuracy **~0.64** (train AUC ~0.95 - tree capacity too high for ~9k maps) |
+| **Round winner** | **~0.70** ROC-AUC vs **~0.59** from "who is ahead on the scoreboard" alone; naively blending score and history models **hurt** (~0.64) |
+| **Player kills this round** | Regression RMSE **~0.87** kills; binary "any kill?" AUC **~0.54** even on a veteran-only subgroup |
+
+The product lead had said from meeting one that **mid-round weapons**, **economy**, and **map positions** were missing from the feed. The kill model failing for veterans was empirical confirmation - not a surprise in hindsight.
+
+Literature on game telemetry (tree ensembles beating LSTM/CNN on structured game state) matched what we did: **LightGBM on tabular lagged state**, not a heavy net first.
+
+**Takeaway:** Beat a dumb baseline every time, **publish negative results** (failed blends, weak kill AUC), and treat **calibration and book risk** as deliverables alongside AUC.
+
+---
+
+**If something is off in any of these summaries, or you want another gig section added, please let me know.**
