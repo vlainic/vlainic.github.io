@@ -49,15 +49,19 @@ Side jobs and consulting next to my full-time roles. The largest was half a year
 
 Before data science I was an experimental plasma physicist. My PhD (2013-2017) was on a tokamak in Prague: I led the experimental campaigns, wrote the Python and MATLAB that turned a live shot database into figures, and wrote the reports and papers. Then I spent two years at the Institute of Physics Belgrade, where I built the lab website in WordPress and my first ML tool, a Gaussian-process interpolator for spectral line shapes. [Click here](/work-exp/academia.html) for more details.
 
-## My projects
+## My projects & interests
 
 ### GameDev & Fusion 29
+
+Since late 2024 I have been making games, and in 2025 I founded **Fusion 29**, a small indie studio in Novi Sad. It is also where I finally got production experience on my own terms: CI/CD to itch.io and Steam, Steamworks releases, and a properly structured agentic-coding setup (Cursor subagents, rules, memory banks, MCP). [Click here](/my-projects/gamedev.html) for more details.
 
 ### Sport Managment App?!
 
 ### RapidTipster
 
 ### FOM-FEN
+
+### Podcasts
 
 ## Old blogs
 
