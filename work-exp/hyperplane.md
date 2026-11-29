@@ -1,13 +1,13 @@
-# Hyperplane (2020-2022)
+# Hyperplane (2021-2022)
 
 *Machine Learning consultant*
 
-At Hyperplane, almost everything I touched in this period was a **recommender system**: given people and products, score what each person might want next - and the reverse, which people should hear about a given product.
+About a year and a half, **spring 2021 through summer 2022**. Almost everything I touched was a **recommender system**: given people and products, score what each person might want next - and the reverse, which people should hear about a given product.
 
 Two real businesses sat behind the code:
 
 - **A bookstore chain** that wanted its own recommender instead of paying for a third-party one. Products are books. Users are web customers and CRM accounts (people who buy off-site).
-- **A magazine and newspaper distributor**. The "users" are retail shops. The "items" are magazine titles. The signal is how many copies a shop sold on a given day.
+- **A magazine and newspaper distributor**. The "users" are retail shops (thousands of them). The "items" are magazine titles. The signal is **relative sell-through** - copies sold versus what was actually delivered to that shelf - not raw volume, so a hypermarket does not drown a kiosk. The business ask I wrote down from a planning meeting: lift shops stuck at 0-1 copies toward 2+, and shops at 2-3 copies toward 4-5.
 
 The bookstore brief had four goals. I worked seriously on the first three: recommendations on the online shop, a personalized newsletter (including "this title is on discount, tell the readers who would care"), and seasonal or event pushes. **Sales forecasting** and a full logistics optimizer were out of scope for what I shipped in code.
 
@@ -68,7 +68,7 @@ Several events on the same person, book, and day collapse to the **maximum** for
 
 **CRM / offline purchases** were positive-only: every kept row is rating **1.0**. Online training explicitly excludes those rows; offline models use only them - the notes treated them as a **different population** (including very large wholesale accounts that are not "a normal reader").
 
-**Magazine distributor** already had a number: daily copies sold. I clipped extreme days and rescaled to 0-5 so a few huge sales could not dominate. Issue codes were truncated so different issues of the same title collapse to one product.
+**Magazine distributor** already had a number, but the useful one was sell-through against delivered stock. I clipped extreme days (around 0.8) and rescaled to 0-5. Issue-level rows were on the order of **tens of millions**; collapsing to the title (first digits of the issue code) brought that down to a few million rows a laptop could train on. One open product question I never fully closed: when a yearly title gets a new release number, is that a reprint of the same magazine or a new item?
 
 **Lesson:** implicit feedback is a judgment call. The business will not hand you an affinity; you invent one and live with the consequences.
 
@@ -76,9 +76,10 @@ Several events on the same person, book, and day collapse to the **maximum** for
 
 ## Cleaning and who gets into the matrix
 
-- Drop books published before a cutoff year (older stock did not help).
+- The bookstore database was messy before any model: on the order of **half of loyalty card numbers were not numeric**, birthdays were not real dates, transaction-type codes went well past the three values in the docs, and wholesale accounts polluted retail stats.
+- Cohort charts of who bought what, by year, showed a **structural shift around 2011-2012**. That is why production drops books published before 2012 - not a random cutoff.
 - Fill missing publish dates (mean) and page counts (median).
-- Normalize messy customer ids (decimal-looking strings → integers).
+- Normalize messy customer ids (decimal-looking strings to integers).
 - Remove rare users and rare items, **in a loop** until both sides satisfy the cutoff. One pass is not enough: dropping sparse books can make a user sparse, and vice versa.
 
 Online bookstore used lighter cutoffs; offline CRM stricter; the distributor kept shops with at least a minimum number of distinct titles.
@@ -101,6 +102,8 @@ Cornac then got a **text modality** (bag of words, sometimes concatenated with n
 
 **Lesson:** content is what lets you speak about a brand-new book or shop before anyone has co-purchased with it.
 
+I also spent a meeting cycle on **richer embeddings** than bag-of-words: multilingual sentence models for blurbs (the catalog is not English), and image features on covers. Knowledge-graph embeddings on categories were a no - each book had essentially **one** category tag, so the graph was too thin to be worth it. The shipped models stayed on the Cornac text and numeric modalities; the transformer and image tracks were exploration, not the widget.
+
 ---
 
 ## Models I trained (and one I wrote)
@@ -122,7 +125,21 @@ Cornac then got a **text modality** (bag of words, sometimes concatenated with n
 
 Classical neighborhood on the item-user matrix: cosine, inverted Euclidean, RBF, Pearson; plus content bonuses (same author, same category, shared customers, same receipt). Sparse top-100 neighbors; at query time sum rows for books the person liked. The related-products rail and it still runs when you do not want to load CDL.
 
-**Lesson:** user→item and item→user are one factorization read two ways; item→item is a **different object**. That is why the folder has both Cornac stacks and a similarity matrix.
+**Lesson:** user to item and item to user are one factorization read two ways; item to item is a **different object**. That is why the folder has both Cornac stacks and a similarity matrix.
+
+Before writing `ContentBased` I prototyped pure content similarity on public sets (movies, books, short product blurbs). The magazine side is also a **repeat-consumption** problem (same title, next issue), which is a different literature from "you might also like." I read that stack; the shipped model was still the hybrid recommender, not a full "buy it again" system.
+
+---
+
+## The bake-off that decided what shipped
+
+Summer 2021 I logged on the order of **100 finished runs** in MLflow, across classical and neural recommenders, mostly on CRM purchases, scored at **nDCG@10** (plus recall, precision, MAP, AUC). Cutoffs on how many customers you keep changed the winner more than I expected.
+
+The top of the **ranking** table was not a deep net. A **neighborhood baseline** (Jaccard, short time decay) sat around **nDCG@10 ~0.12**. A boring timestamp dtype fix (store the time as a small integer and remap) more than **doubled** that score versus the raw-dtype run. I still smile at that one :)
+
+Among models that actually read text, **collaborative topic regression and CDL** stayed close on nDCG, and CDL posted the best **AUC I saw, about 0.90** on one cutoff. Untuned CVAE and several neural CF variants were weaker on the same split. **Most-popular and BPR** could look fine on AUC (around 0.82) and still be almost useless in the top 10 (nDCG around 0.01).
+
+So production became **CDL + a tuned CVAE + the custom item-to-item engine**, not whichever paper had the fanciest diagram. The benchmark is why.
 
 ---
 
@@ -174,9 +191,13 @@ That map is why one pipeline still had two training slices (web vs CRM) and a se
 
 ---
 
-## Side task: customer segments (notes + some experiments)
+## Side task: customer segments (notes + a lot of plots)
 
-Not fully in the recommender repos, but part of the same engagement: separate **wholesale from retail** without ready labels (tax ids, manual labeling, company-name heuristics); cluster retail after cutting spend tails (100k, 200k, ...); **UMAP + K-means** on scaled features; keep clustering on **books** and drop comics/maps ISBN noise. Unsupervised structure **before** you recommend.
+Part of the same bookstore engagement, and bigger than a footnote. The question was to separate **wholesale and institutions from real readers**, including accounts with **no tax number**.
+
+I swept **UMAP** hard: scalers, log spend, neighbor counts, distance, seeds, spend cutoffs, and feature subsets. The useful split was about six types (person, company, institute, library, a grouping bucket, other). Comics, maps, and other non-book ISBNs were contamination, so the embedding I trusted was **books only**. A LightGBM "is this wholesale?" classifier was planned once labels existed; a lot of the labeling was still by hand and by company-name wording.
+
+I also built an **interactive linked dashboard** (Altair) so a brush on the 2D embedding updated spend, items per year, category breadth, Christmas share, and whether a tax number was present. Unsupervised structure **before** you recommend - and something a non-modeler can actually look at.
 
 ---
 
@@ -188,12 +209,13 @@ Not fully in the recommender repos, but part of the same engagement: separate **
 4. Fit **more than one** model; merge with ranks when scales disagree.
 5. Judge the **order**; adapt K when "users" are heterogeneous shops.
 6. Define behavior for unseen ids, then **persist** the whole experiment (maps, features, popularity, patched tokenizer).
+7. A **dtype fix on a baseline** can beat a new architecture. Log the run (MLflow, git hash) so you can see that later.
 
 ---
 
 ## Honest gaps
 
-I did not deliver the bookstore **sales-forecast module** or a logistics optimizer. Hyperparameter search stayed partly aspirational. The codebase is successive copies of the same class stabilizing toward deploy, not a polished package. Supply-chain simulation logs that lived beside deployments were **unrelated poultry-plant output** from another thread - not part of this recommender work.
+I did not deliver the bookstore **sales-forecast module** or a logistics optimizer. Hyperparameter search stayed partly aspirational (Hyperopt was on the list). For the distributor, the long-term picture was an ensemble of **tabular + time series + recommender** on GPU VMs; I shipped the recommender piece, not that whole stack. The codebase is successive copies of the same class stabilizing toward deploy, not a polished package. Supply-chain simulation logs that lived beside deployments were **unrelated plant-scheduling output** from another thread - not part of this recommender work.
 
 ---
 

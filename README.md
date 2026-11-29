@@ -18,8 +18,9 @@ Besides that, sports and physics are domains I have always been interested in.
 
 TBD:
 - jack or many trades, master of few
-- why I see AIEng as FOMO...
+- why I see AIEng as FOMO... podcasts!
 - what I like: OR, R&D from scratch, understanding existing business
+- no real production exp, by wish and design xD -> gamedev
 
 **One thing I'm not: an AI Engineer**. I think a big part of the AI Enginner role boom is FOMO, and the role itself is not for me. I tried it and didn't like it. I'm happy to set up Cursor (or any other agentic tool) harnesses for my projects and build RAGs, but fine-tuning LLMs and validating them after deployment? Hard pass. If you need an AI Engineer rather than a Data Scientist, let's spare each other the time.
 
@@ -35,7 +36,7 @@ As Senior Data Scientist / AI Researcher I spent four years helping meat plants 
 
 My first real data job, as a Machine Learning consultant for an esports media and betting company. I built win-probability models for Dota 2, CS:GO and LoL, ran TrueSkill-style player ratings, researched news recommendation, and helped turn the useful parts into a prediction service judged by yield, not AUC. [Click here](/work-exp/wingg.html) for more details.
 
-### Hyperplane (2020-2022)
+### Hyperplane (2021-2022)
 
 Mostly recommender systems, for a bookstore chain and a magazine distributor. I built hybrid recommenders (collaborative plus text and product features), handled cold start for new customers, books and shops, and shipped all three query types: what to show a user, who to email about a book, and "because you liked this". [Click here](/work-exp/hyperplane.html) for more details.
 
@@ -45,13 +46,10 @@ Side jobs and consulting next to my full-time roles. The first and largest was h
 
 <!-- TODO gigs: Trade Butler Bot, Moleac, eBlitz.gg -->
 
-### Institute of Physics Belgrade (2017-2019)
+### Acedemic relevant experience (2013-2020)
 
 - Wordpress for IPB, Bilji ono nesto za interpolaciju...
-
-### Institute of Plasma Physisc Prague
-
-TBD
+- PhD
 
 ## My projects
 
