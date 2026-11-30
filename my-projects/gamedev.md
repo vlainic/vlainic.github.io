@@ -2,11 +2,11 @@
 
 *Founder / lead programmer, Fusion 29 (Novi Sad) - Godot, GitHub Actions, Cursor*
 
-**Draft:** I expect to rewrite big chunks of this page as the studio story settles. Treat what follows as an honest snapshot, not a polished press release.
+**Draft:** I expect to rewrite big chunks of this page as the studio story settles. Treat what follows as an honest snapshot, not a polished press release xD
 
 After years in data science I mostly shipped notebooks, prototypes, and models that lived inside someone else's product. I said in the README that I had "no real production exp, by wish and design" - and that was mostly true on the job. **Indie gamedev** is where I chased the opposite: something I own, that people can actually download, with branches, builds, and store pages behind it.
 
-In **spring 2025** I founded **Fusion 29** - four people: me on programming and ML, plus an illustrator/animator, a narrative writer/game designer, and a composer. The games are the public face; what I want to document here is **agentic coding** and **deployment/production** - the stuff I can bring back to DS and R&D work without pretending to be an "AI Engineer who fine-tunes LLMs in prod."
+In **spring 2025** I founded **Fusion 29** with my best friend, a writer. About six months later he left to focus on his own literature; within the next month, three others joined: an illustrator/animator, a narrative writer and game designer, and a composer. The games are the public face; what I want to document here is **agentic coding** and **deployment/production** - the stuff I can bring back to DS and R&D work without pretending to be an "AI Engineer who fine-tunes LLMs in prod."
 
 ## What I actually learned
 
@@ -30,7 +30,13 @@ In **spring 2025** I founded **Fusion 29** - four people: me on programming and 
 
 ## Agentic coding
 
-From vibe spikes (e.g. Three.js **Snake Survival**) to refactors with tests. Serious repos: custom subagents, `.mdc` rules, skills, six-file memory bank. **MCP** for Godot and Unreal when scene truth matters. Engineering notes and a curated postmortem repo for Animal Times - context for agents and humans, not decoration.
+Three itch drops where agents did most of the typing - from a 50-minute spike to multi-day refactors with tests:
+
+- **[Breakout 3D](https://wlakinsson.itch.io/breakout-3d)** (~50 min)
+- **[Surviving the Snake](https://wlakinsson.itch.io/surviving-the-snake)** (~40 h) - my [Vibe Jam](https://vibejam.com/) entry (Pieter Levels / @levelsio); longer loop: features, cleanup, tests, not just vibes.
+- **[Tic-Tac-Toe TD](https://fusion29dev.itch.io/tictactoe-td?password=twodesperados)** (~15 h, passworded demo) - take-home **job task**, scoped tight and finished entirely in Cursor.
+
+Serious repos: custom subagents, `.mdc` rules, skills, six-file memory bank. **MCP** for Godot and Unreal when scene truth matters. Engineering notes and a curated postmortem repo for Animal Times - context for agents and humans, not decoration.
 
 Agents helped boilerplate and CI skeletons; wind physics, jam scope, and 11 pm lobby bugs stayed hand-owned.
 
@@ -56,6 +62,6 @@ Agents helped boilerplate and CI skeletons; wind physics, jam scope, and 11 pm l
 
 ## Non-code production
 
-Kdenlive trailers, GitHub Pages [presskit](https://vlainic.github.io/fusion29-presskit/), grant and mentorship packages - same deadline muscle as client reports.
+Kdenlive trailers, a GitHub Pages [presskit](https://vlainic.github.io/fusion29-presskit/) that is still **ugly WIP**, grant and mentorship packages - same deadline muscle as client reports.
 
 I am still **not** an AI Engineer in the fine-tune-and-monitor sense. I **am** someone who will build the Cursor/MCP harness so the human can ship.
