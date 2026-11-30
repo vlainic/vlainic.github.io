@@ -52,7 +52,7 @@ The job was not a product. It was: hour by hour, separate regimes, fit a small c
 
 **Toolchain:** Thermo `.RAW` → **MZmine** → **mzML** → Python; cumulative integration when scan counts did not line up.
 
-**Outcome:** signed report - mostly **no** consistent positive-ion signal; one weak reproducible negative-ion band; named markers **indistinguishable from noise** on this design. Argued for predose controls and targeted quant; their later in-house study found what this protocol could not.
+**Outcome:** I signed a report that said **no** to systemic absorption on this design - nothing convincing in positive-ion mode, one faint negative-ion band, and their named peaks sat in the noise. I pushed **predose controls** and **targeted LC-MS/MS**, not another round of cutoffs on the same extracts. They ran that follow-up in-house and got the quantifiable markers these untargeted files were never built to show.
 
 ---
 
@@ -63,3 +63,5 @@ The job was not a product. It was: hour by hour, separate regimes, fit a small c
 **eBlitz:** in-play round and map probabilities from an undocumented JSON stream - **~9k maps**, **~256k rounds**, causal lag features, whole-match holds.
 
 **TrueSkill-based** map ratings (~0.66 pre-match AUC); round-level ratings weak. LightGBM map winner **~0.71** test AUC vs scoreboard baseline ~0.59; kill markets weak. Missing mid-round economy/positions was a known feed gap.
+
+**Impact:** I handed over an honest read - the in-play odds MVP was not going to work on that feed. The founder pivoted the product entirely toward matchmaking: *"Swipe, chat and game with non-toxic, community-rated gamers in seconds!"* Last I checked the business was still running on that direction, not on live CS:GO prices.
