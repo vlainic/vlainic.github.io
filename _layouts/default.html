@@ -34,15 +34,13 @@
 
     <!-- MAIN CONTENT -->
     <div id="main_content_wrap" class="outer">
-      <div class="page-with-toc inner">
-        <section id="main_content">
-          {{ content }}
-        </section>
-        <nav id="page-toc" class="page-toc" aria-label="On this page" hidden>
-          <p class="page-toc__title">On this page</p>
-          <ol class="page-toc__list"></ol>
-        </nav>
-      </div>
+      <nav id="page-toc" class="page-toc" aria-label="On this page" hidden>
+        <p class="page-toc__title">On this page</p>
+        <ol class="page-toc__list"></ol>
+      </nav>
+      <section id="main_content" class="inner">
+        {{ content }}
+      </section>
     </div>
 
     <!-- FOOTER  -->

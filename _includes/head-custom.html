@@ -12,27 +12,49 @@
     scroll-margin-top: 1.5rem;
   }
 
-  .page-with-toc {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 1.25rem;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  #main_content {
-    flex: 1 1 auto;
-    min-width: 0;
+  .page-toc[hidden] {
+    display: none !important;
   }
 
   .page-toc {
-    font-size: 0.9rem;
-    line-height: 1.4;
-    border: 1px solid #2b2b2b;
-    border-radius: 6px;
-    padding: 0.75rem 1rem;
-    background: rgba(0, 0, 0, 0.15);
+    display: none;
+  }
+
+  @media screen and (min-width: 1150px) {
+    #main_content_wrap.outer {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 640px) 1fr;
+      align-items: start;
+      overflow: visible;
+    }
+
+    #main_content.inner {
+      grid-column: 2;
+      width: 100%;
+      max-width: 640px;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .page-toc:not([hidden]) {
+      display: block;
+      grid-column: 1;
+      justify-self: end;
+      align-self: start;
+      width: 210px;
+      margin: 2.5rem 1.75rem 1.5rem 1rem;
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.65);
+      box-sizing: border-box;
+    }
   }
 
   .page-toc__title {
@@ -40,7 +62,7 @@
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #b5b5b5;
+    color: #666;
     font-weight: bold;
   }
 
@@ -59,7 +81,7 @@
   }
 
   .page-toc a {
-    color: #63c0df;
+    color: #555;
     text-decoration: none;
     border-left: 2px solid transparent;
     padding-left: 0.35rem;
@@ -67,29 +89,13 @@
   }
 
   .page-toc a:hover {
+    color: #007edf;
     text-decoration: underline;
   }
 
   .page-toc a.toc-active {
-    color: #fff;
-    border-left-color: #63c0df;
+    color: #222;
+    border-left-color: #007edf;
     font-weight: bold;
-  }
-
-  @media screen and (min-width: 1100px) {
-    .page-with-toc {
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 2rem;
-    }
-
-    .page-toc {
-      flex: 0 0 220px;
-      position: sticky;
-      top: 1.5rem;
-      max-height: calc(100vh - 3rem);
-      overflow-y: auto;
-      margin-top: 0.25rem;
-    }
   }
 </style>

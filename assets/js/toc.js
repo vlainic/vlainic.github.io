@@ -69,23 +69,24 @@
 
   nav.hidden = false;
 
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var id = entry.target.id;
-          tocLinks.forEach(function (item) {
-            var active = item.heading.id === id;
-            item.link.classList.toggle('toc-active', active);
-          });
-        });
-      },
-      { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    );
+  function setActiveFromScroll() {
+    var marker = window.innerHeight * 0.28;
+    var current = null;
 
     tocLinks.forEach(function (item) {
-      observer.observe(item.heading);
+      var top = item.heading.getBoundingClientRect().top;
+      if (top <= marker) current = item;
+    });
+
+    if (!current && tocLinks.length) current = tocLinks[0];
+
+    tocLinks.forEach(function (item) {
+      item.link.classList.toggle('toc-active', item === current);
     });
   }
+
+  window.addEventListener('scroll', setActiveFromScroll, { passive: true });
+  window.addEventListener('resize', setActiveFromScroll, { passive: true });
+  window.addEventListener('load', setActiveFromScroll);
+  setActiveFromScroll();
 })();
