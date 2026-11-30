@@ -31,7 +31,7 @@ Currently I am working as Business Analyst at *Intens*, where I am a data-driven
 
 ### Volur (2021-2025)
 
-As Senior Data Scientist / AI Researcher I spent four years helping meat plants decide how to cut, sort, and schedule animals so they make more money and still fill orders. I started with reinforcement learning and ended up mostly shipping MIP, constraint programming, and network flow models, plus the yield statistics they need. [Click here](/work-exp/volur.html) for more details.
+As Senior Data Scientist / AI Researcher I spent four years helping meat plants decide how to cut, sort, and schedule animals so they get more value from each carcass, or fill the same orders with fewer animals. I started with reinforcement learning and ended up mostly building MIP, constraint programming, and network flow models, plus the yield statistics they need, and presenting those to stakeholders. [Click here](/work-exp/volur.html) for more details.
 
 ### WIN.gg (2019-2022)
 
