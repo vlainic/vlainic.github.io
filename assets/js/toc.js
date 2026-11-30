@@ -89,4 +89,15 @@
   window.addEventListener('resize', setActiveFromScroll, { passive: true });
   window.addEventListener('load', setActiveFromScroll);
   setActiveFromScroll();
+
+  var backToTop = document.querySelector('.back-to-top a');
+  if (backToTop) {
+    backToTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (history.replaceState) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  }
 })();
