@@ -34,9 +34,15 @@
 
     <!-- MAIN CONTENT -->
     <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-        {{ content }}
-      </section>
+      <div class="page-with-toc inner">
+        <section id="main_content">
+          {{ content }}
+        </section>
+        <nav id="page-toc" class="page-toc" aria-label="On this page" hidden>
+          <p class="page-toc__title">On this page</p>
+          <ol class="page-toc__list"></ol>
+        </nav>
+      </div>
     </div>
 
     <!-- FOOTER  -->
@@ -48,5 +54,6 @@
         <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
       </footer>
     </div>
+    <script src="{{ '/assets/js/toc.js' | relative_url }}" defer></script>
   </body>
 </html>

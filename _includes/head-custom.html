@@ -6,4 +6,90 @@
   #project_title a:hover {
     text-decoration: underline;
   }
+
+  #main_content h2,
+  #main_content h3 {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .page-with-toc {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1.25rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #main_content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .page-toc {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    border: 1px solid #2b2b2b;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  .page-toc__title {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #b5b5b5;
+    font-weight: bold;
+  }
+
+  .page-toc__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .page-toc__list li {
+    margin: 0.35rem 0;
+  }
+
+  .page-toc__item--h3 {
+    padding-left: 0.75rem;
+  }
+
+  .page-toc a {
+    color: #63c0df;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    padding-left: 0.35rem;
+    display: inline-block;
+  }
+
+  .page-toc a:hover {
+    text-decoration: underline;
+  }
+
+  .page-toc a.toc-active {
+    color: #fff;
+    border-left-color: #63c0df;
+    font-weight: bold;
+  }
+
+  @media screen and (min-width: 1100px) {
+    .page-with-toc {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .page-toc {
+      flex: 0 0 220px;
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+      margin-top: 0.25rem;
+    }
+  }
 </style>
