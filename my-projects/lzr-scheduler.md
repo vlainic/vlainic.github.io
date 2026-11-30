@@ -2,36 +2,36 @@
 
 *Side project for a weekend sports league - Python, OR-Tools (MIP), pandas, PyInstaller*
 
-A friend runs the **LZR** weekend leagues in Novi Sad. Every few days he needs a new round (`kolo`) of matches across leagues and halls. For years that meant hours in Excel. I turned the workbook into a **mixed-integer program** that reads the sheet, respects the rules, and writes the next round back out.
+A friend runs the **LZR** weekend leagues in Novi Sad. Every few days he needs a new **round** of matches across leagues and halls. For years that meant hours in Excel. I built a small **optimization program** that reads his workbook, respects the league rules, and writes the next round back into the sheet.
 
 ## What I actually learned
 
-- **OR framing:** hard rules as constraints, soft wishes as the objective; partial weekends when there are more pairings than courts.
-- **OR-Tools MIP (SCIP):** time limit; **feasible** is fine when optimal is slow.
-- **Incremental ops:** optimize this weekend from last weekend's file, not one heroic season solve.
-- **Dirty data:** fuzzy team names, disbanded teams, roster asserts, duplicate-check before publish.
-- **Deliverable:** readable post + Windows exe for a non-programmer, not just a solver status.
+- **Optimization framing:** hard rules become constraints; nice-to-haves become what you optimize for; sometimes you only fill part of a weekend when there are more pairings than courts.
+- **Mixed-integer solver:** set a time limit; a **good enough** schedule beats waiting forever for "perfect."
+- **Incremental work:** solve **this** weekend from **last** weekend's file, not one giant season-long solve.
+- **Dirty data:** typos in team names, teams that quit mid-season, sanity checks before anyone publishes the draw.
+- **Deliverable:** a post-friendly text export and a Windows app for a non-programmer, not just a solver log line.
 
 ---
 
 ## The problem
 
-**143 teams in 6 leagues**, on the order of **80+ court-time slots** per weekend - same league only, season pairing rules, one game per team per round, venue wishes, history from older `koloXX` sheets. Soft scores for time and court preferences; fairness for byes and recent good slots.
+**143 teams in 6 leagues**, on the order of **80+ court-time slots** per weekend - same league only, season pairing rules, one game per team per round, venue wishes, and history carried over from older round sheets. Soft scoring for preferred kickoff times and courts; a bit of fairness so the same teams are not always stuck with byes or the best slots.
 
 ---
 
 ## The model
 
-**Excel in, Excel out** via pandas. **OR-Tools** mixed-integer program: legal-pair matrix, preference costs over team-team-slot triples, **JSON time mapping** for messy kickoffs. Each weekend solve is **partial** (not every remaining pair fits on the available courts). Roughly **150 seconds** per run; accept feasible when needed.
+**Excel in, Excel out.** The program loads tables with pandas, builds a legal-match map and preference costs (who plays whom, when, where), and maps awkward kickoff times through a small config file when the sheet is messy. Each weekend is a **partial** solve: not every remaining pairing fits the courts you actually have. Runs take on the order of **two and a half minutes**; I am fine stopping at feasible when the clock runs out.
 
-`DataStorage` / `ScheduleLZR` in `schedule_lzr.py`; live season **kolo 4-15+** with chained workbooks, fuzzy names, and text export for posts.
+It has been used live for many rounds in a row (chained workbooks, fuzzy name matching, text export for social posts).
 
 ---
 
 ## Shipping to a non-programmer
 
-**`lzr-rasporedar/`** plus frozen **PyInstaller** exes on Windows: solver, text exporter, duplicate checker. Built on Windows (not Wine) because scientific Python + PyInstaller is OS-specific.
+A small folder of scripts plus frozen **Windows executables**: run the solver, export the announcement text, run a duplicate checker. I built on real Windows, not Wine - packing scientific Python for distribution is picky about the OS.
 
 ## Still open
 
-`povezanostEkipa` not wired; some stats paths duplicated; double-round and disbanded lists still constants in code; cleaner JSON schema sketched but Excel remains canonical.
+"Linked teams" (always schedule together) is sketched but not hooked up; some stats code is duplicated; double-round and retired-team lists still live as magic numbers in the source; a tidier config format is half-designed but Excel stays the source of truth.
