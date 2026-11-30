@@ -1,10 +1,8 @@
 # RapidTipster (2023)
 
-*Side business with a partner - Python, Selenium, Telegram bots, Blazor, Docker*
+*Side business with an old betting friend - Python, Selenium, Telegram bots, Blazor, Docker*
 
 **RapidTipster** was my first **product** attempt: a tipster **Telegram channel** drops odds moves; we read **OddsPortal** and post to **our** channel only when the price was still good value vs the best live quote. It **ran with paying subscribers for a while**, then we stopped.
-
-*(Year approximate from pins - Python 3.7 / .NET 6 / Selenium 4.9.)*
 
 ## What I actually learned
 
@@ -12,7 +10,7 @@
 - **Value vs plumbing:** partner rule in one place; everything else is two websites that do not share vocabulary.
 - **Telegram three ways:** user session read, bot post, registration conversation handler (pinned library versions where needed).
 - **Deploy:** Docker + Traefik on a small server; **`rt-test`** stack isolated from production.
-- **Ops reality:** mapping debt, empty message bodies, secrets that should have been env vars; we stopped when ops + partner time added up.
+- **Ops reality:** mapping debt, empty message bodies, secrets that should have been env vars; we stopped when ops + friend time added up.
 
 ---
 
@@ -26,7 +24,7 @@ Skip lists, `collected_matches.json`, and failure tokens (`no-league`, `no-match
 
 ## Value rule
 
-Post only when the **dropped price from the source tip** is still attractive against the **best bookmaker price** we just scraped (net odds, not headline decimals). Near kickoff: log to CSV, do not send. No public formula here - that stayed between us and the subscribers.
+Post only when the **dropped price from the source tip** is still attractive against the **best bookmaker price** we just scraped (net odds, not headline decimals). Near kickoff: log to CSV, do not send. Formula was static, we had plan to make it dynamic with ML once enough data is collected.
 
 ---
 
