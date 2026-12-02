@@ -14,6 +14,7 @@ I could say that I was covering the first three with decent experience before ev
 - betting and esports industry
 - bookstore retail
 - meat industry
+
 Besides that, sports and physics are domains I have always been interested in.
 
 **One thing I'm not: an AI Engineer**. I think a big part of the AI Engineer role boom is FOMO, and the role itself is not for me. I tried it and didn't like it. I'm happy to set up Cursor (or any other agentic tool) harnesses for my projects and build RAGs, but fine-tuning LLMs and validating them after deployment? Hard pass. If you need an AI Engineer rather than a Data Scientist, let's spare each other the time.
@@ -59,7 +60,7 @@ My first real data job, as a Machine Learning consultant for an esports media an
 
 Mostly recommender systems, for a bookstore chain and a magazine distributor. I built hybrid recommenders (collaborative plus text and product features), handled cold start for new customers, books and shops, and built all three query types: what to show a user, who to email about a book, and "because you liked this". [Click here](/work-exp/hyperplane.html) for more details.
 
-### Freelance gigs (2018-Now)
+### Freelance gigs (2018-2020)
 
 Side jobs and consulting next to my full-time roles. The largest was half a year of power-market analysis for a Balkan energy trader in 2018. Then came shorter gigs: trading-pattern recognition, mass-spectrometry data for a pharma company, and live CS:GO betting odds. [Click here](/work-exp/freelance.html) for more details.
 
