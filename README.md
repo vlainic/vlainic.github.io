@@ -40,9 +40,9 @@ We, engineers, need to rethink whether we are actually helping business and soci
 
 Then one may say that I could build something of my own with agents, if I am as good with them as I claim. This is easier said than done. I am an easy-going person with a lowkey lifestyle, so by design there are not many problems in my life to solve - and solving your own problem is the most common reason why start-ups succeed. I also wanted this year for time with my kids. And building some dashboard or app just for the portfolio's sake? Gamedev is way more fun. And if I had something bigger of my own, I would not be asking for a job :)
 
-## New blogs (WIP)
+## New blogs
 
-### The Dictionary of Khazars
+### [WIP] The Dictionary of Khazars
 
 I read this like 3 years ago, and recorded my reading part and finally found time and will to make its visualisation the reality! [Click here](/new-blogs/hazarski-recnik.html)
 
