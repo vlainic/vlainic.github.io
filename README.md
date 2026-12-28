@@ -42,7 +42,9 @@ Then one may say that I could build something of my own with agents, if I am as 
 
 ## New blogs (WIP)
 
-Stay tuned, they are coming soon...ish ;)
+### The Dictionary of Khazars
+
+I read this like 3 years ago, and recorded my reading part and finally found time and will to make its visualisation the reality! [Click here](/new-blogs/hazarski-recnik.html)
 
 ## Work experience
 
