@@ -1,4 +1,4 @@
-# The Dictionary of Khazars
+# Dictionary of the Khazars
 
 Make nice title!!!
 
@@ -15,6 +15,7 @@ When I took the book in my hands, I looked at its structure:
     - Green book, Islamic version of the story
     - Yellow book, Jewish version of the story
 - Appendices and note
+
 I noticed that all 3 books have 4 common sections, and one of them was called “Khazars” themselves. Therefore, I decided to read in the following order: Intro first, then I start with Khazars from each book in order and go with depth reading from there. Depth means that when I reach a non-read section that is mentioned, I jump to it first before I finish the current section. And then go down the rabbit hole.
 
 The book has 48 sections including the intro and appendices. With the above “rule,” I got like 8 disjoint tree-like paths, aka the forest. But I was not happy with my choice, as it seems too much for 48 sections. So I decided to see what math would say. In other words, what is the best choice to encompass all sections under one reading tree? This is where things get tricky with combinatorics and operations research in general: what paths are allowed? First of all, one can take the allowed transition to be between mentions only, or succeeding sections are also allowed. Moreover, is branching/forking from one section allowed or not? If not, then we do not have a tree as I had, but only a chain (aka the linear sequence) of sections. Do you allow “passing through” an already read section, or is there no repeating at all? Finally, who says that one needs to start from the Intro? As the book is made for a non-linear experience, the reader can start wherever.
@@ -22,6 +23,7 @@ The book has 48 sections including the intro and appendices. With the above “r
 Here is what I settle on: the intro is always the start; no repetition of sections (as you want to read it only once), while letting subsequent sections as legal paths makes the problem trivial. Making the maximum path dependent on whether we allow a tree or not:
 - Chain = 27 sections
 - Tree = 38 sections
+
 Letting the reader start anywhere else doesn't improve either number.
 We see that one can’t simply read all sections in one path even though the book has large interconnectivity: each section mentions ~4 others (and is mentioned by ~4).
 
@@ -34,6 +36,7 @@ I also added a visualization of reading paths. Click **Draw Reading Path** in th
 - **Vlainic path** – my own reading, the forest of 8 trees
 - **Longest chain** – the calculated 27-section chain
 - **Largest tree** – the calculated 38-section tree
+
 The chosen path is highlighted on the graph, and the sections it leaves out stay in the **Unused** list. Click any section in either list to find it on the graph.
 
 And finally, you can make your own path. Start from **Empty** and drag sections from **Unused** into **Path**, or pick **Custom** and rearrange the whole book. Drag a section up or down to change its place, and drag it sideways to indent it under an earlier section and build your own tree. If one of your jumps isn't in the graph, it shows up as a dashed line. Enjoy :)
