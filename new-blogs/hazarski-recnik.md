@@ -16,9 +16,9 @@ When I took the book in my hands, I looked at its structure:
     - Yellow book, Jewish version of the story
 - Appendices and note
 
-I noticed that all 3 books have 4 common sections, and one of them was called “Khazars” themselves. Therefore, I decided to read in the following order: Intro first, then I start with Khazars from each book in order and go with depth reading from there. Depth means that when I reach a non-read section that is mentioned, I jump to it first before I finish the current section. And then go down the rabbit hole.
+I noticed that all 3 books have 4 mutual sections, and one of them was called “Khazars” themselves. Therefore, I decided to read in the following order: Intro first, then I start with Khazars from each book in order and go with depth reading from there. Depth means that when I reach a non-read section that is mentioned, I jump to it first before I finish the current section. And then go down the rabbit hole.
 
-The book has 48 sections including the intro and appendices. With the above “rule,” I got like 8 disjoint tree-like paths, aka the forest. But I was not happy with my choice, as it seems too much for 48 sections. So I decided to see what math would say. In other words, what is the best choice to encompass all sections under one reading tree? This is where things get tricky with combinatorics and operations research in general: **what paths are allowed?**
+The book has 48 sections including the intro and appendices, with 38 unique entities due to the mutual sections. With the above “rule,” I got like 8 disjoint tree-like paths, aka the forest. But I was not happy with my choice, as it seems too much for 48 sections. So I decided to see what math would say. In other words, what is the best choice to encompass all sections under one reading tree? This is where things get tricky with combinatorics and operations research in general: **what paths are allowed?**
 
 First of all, one can take the allowed transition to be between mentions only, or succeeding sections are also allowed. Moreover, is branching/forking from one section allowed or not? If not, then we do not have a tree as I had, but only a chain (aka the linear sequence) of sections. Do you allow “passing through” an already read section, or is there no repeating at all? Finally, who says that one needs to start from the Intro? As the book is made for a non-linear experience, the reader can start wherever.
 
@@ -29,7 +29,7 @@ Here is what I settle on: the intro is always the start; no repetition of sectio
 Letting the reader start anywhere else doesn't improve either number.
 We see that one can’t simply read all sections in one path even though the book has large interconnectivity: each section mentions ~4 others (and is mentioned by ~4).
 
-And just to give you a taste of how wild combinatorics gets: there are about 4.2 quintillion (4.2 × 10¹⁸) different ways to build a tree over those same 38 sections, starting from the Intro. If I also allow moving on to the next section, all 48 sections fit into one tree in about 9 septillion (9 × 10²⁴) different ways. So covering the whole book becomes easy, but picking just one tree… not so much.
+And just to give you a taste of how wild combinatorics gets: there are about 4.2 quintillion (4.2 × 10¹⁸) different ways to build a tree over those same 38 unique graph nodes, starting from the Intro. If I also allow moving on to the next section, all 48 sections fit into one tree in about 9 septillion (9 × 10²⁴) different ways. So covering the whole book becomes easy, but picking just one tree… not so much.
 
 I played around with visualisation of the graph that contains nodes (sections) and edges (mentioning or being mentioned). There are 3 different visualisations: [2D fixed](https://vlainic.github.io/hazarski-recnik/index2Da.html), [2D flexible](https://vlainic.github.io/hazarski-recnik/index2Dr.html) and [3D flexible](https://vlainic.github.io/hazarski-recnik/index3D.html), where flexible means that nodes are movable with the mouse. Also, each visualization page has several layouts for you to play with.
 
