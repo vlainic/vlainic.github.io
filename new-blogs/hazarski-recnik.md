@@ -1,6 +1,6 @@
-# Dictionary of the Khazars
-
 ![Dictionary of the Khazars title](/new-blogs/hr_title/title.png)
+
+# Dictionary of the Khazars
 
 I read this book 3 years ago, and I really wanted to make some kind of graph visualisation and analysis of it… And my idea is finally coming to life.
 
